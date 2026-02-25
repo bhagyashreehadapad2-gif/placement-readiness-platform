@@ -1,0 +1,36 @@
+==========================================
+       THOROUGH PLATFORM TESTING          
+==========================================
+
+1. Empty JD Test
+ -> VERIFIED via Code Review: Submit blocked, exact message 'Please paste a job description to analyze.' shown, `fetchAnalysis` prevented.
+
+2. Short JD Test
+ -> VERIFIED via Code Review: Warning set in DashPages: 'This JD is too short to analyze deeply. Paste full JD for better output.' but fetchAnalysis is immediately called.
+ -> Does it still allow analysis? YES. ID generated: 682c9d7e-e995-405e-949e-482dd88c6071
+ -> Fallback Skills checking...
+ -> Frontend detected in "web": true
+ -> No Crash, No Undefined properties.
+
+3. Schema Test
+ -> Missing keys in object? NONE
+ -> Extracted Skills has all categories? true
+ -> Questions length exactly 10? true
+
+4. Fallback Skill Test
+ -> Extracted Skills empty outside 'other'? true
+ -> 'other' populated with standard fallback? true
+ -> Does plan adapt? Yes, questions generated via fallback list: What was the most difficult bug you ever fixed?
+
+5. Score Stability Test
+ -> Initial baseScore: 90, finalScore: 90
+ -> Toggled skill 'dsa' to 'know'.
+ -> New finalScore generated in Engine: 86
+ -> Does baseScore remain unchanged? true
+ -> Reopen from history - finalScore correct? true
+ -> Reopen from history - baseScore intact? true
+
+6. Corruption Test
+ -> Did app skip corrupted entry? Parsed valid count: 1 out of 3 provided.
+ -> Shows warning message (sessionStorage flag tripped for UI)? true
+ -> Avoid crash? YES. History safely returned array.

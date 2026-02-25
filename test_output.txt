@@ -1,0 +1,56 @@
+========================================
+            COMPANY INTEL TEST          
+========================================
+
+1. Amazon Test (Dummy JD with > 200 chars)
+- Classifies as Enterprise? true
+- Hiring Focus: Structured DSA + Core Fundamentals
+- Size: Enterprise (2000+)
+
+2. XyzTech Test (Real JD)
+- Defaults to Startup? true
+- Size: Startup (<200)
+- Hiring Focus: Practical Problem Solving + Stack Depth
+
+3. Empty Company Test
+- Skips intel gracefully without crash? Yes
+- Default Name: Unknown Co.
+- Default Size: Startup (<200)
+
+========================================
+             ROUND MAPPING TEST         
+========================================
+
+Case 1: Infosys (JD: DSA, OOP, SQL)
+- Round Flow: Online Test -> Technical Interview -> Applied Technical -> HR & Behavioral
+
+Case 2: StartupX (JD: React, Node.js)
+- Round Flow: Practical Coding -> System & Stack Discussion -> Culture Fit & Founder Round
+
+========================================
+                TIMELINE UI             
+========================================
+
+Infosys Rounds 'Why It Matters' verification:
+Round 1: Online Test
+  Why it matters: "Standard screening for large-scale hiring."
+Round 2: Technical Interview
+  Why it matters: "Verifies fundamental engineering knowledge."
+Round 3: Applied Technical
+  Why it matters: "Evaluates ability to apply knowledge to real scenarios."
+Round 4: HR & Behavioral
+  Why it matters: "Assesses alignment with company culture."
+
+========================================
+                PERSISTENCE             
+========================================
+Company Intel saved in payload:
+{
+  "name": "Infosys",
+  "size": "Enterprise (2000+)",
+  "industry": "Technology Services",
+  "hiringFocus": "Structured DSA + Core Fundamentals",
+  "isEnterprise": true
+}
+
+Test Completed successfully!

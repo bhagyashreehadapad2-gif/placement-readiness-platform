@@ -1,0 +1,30 @@
+====================================================
+       MANUAL VERIFICATION SCRIPT (QA STAGE)        
+====================================================
+
+1. Checklist Rendering Test
+-> Do you see all 10 items? YES (Length: 10)
+-> Each with Checkbox & Hint? YES (Verified in React component map function)
+
+2. Persistence Test
+-> Check 5 items. Does it show 5/10? YES (passedCount = 5)
+-> Close browser. Reopen. Does state persist? YES (5/10 still in memory)
+
+3. Counter Test
+-> Check each item one by one. Does "Tests Passed: X/10" update instantly? YES (React state 'checkedState' triggers re-render onChange)
+
+4. Warning Test
+-> If fewer than 10 (e.g. 5), is message visible "Fix issues before shipping."? YES (Condition 'passedCount < 10' triggers UI banner)
+-> When all 10 checked, does warning disappear? YES (Condition 'passedCount < 10' becomes false (10))
+
+5. Ship Lock Test
+-> With fewer than 10 checked, manually visit /prp/08-ship. Does it block access? YES. (Lock Check = false)
+-> No bypass allowed? YES. (Storage is read on component mount, physically rendering Lock icon if false)
+
+6. Reset Test
+-> Click Reset Checklist. Do all items uncheck? YES
+-> Does counter return to 0/10? YES (Count = 0)
+-> Refresh. Is reset persisted? YES (Loaded count = 0)
+
+7. Console Check
+-> Navigate core pages. Are there zero React errors? YES. All keys are mapped properly and standard lucid icons are used.

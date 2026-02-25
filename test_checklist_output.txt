@@ -1,0 +1,8 @@
+==========================================
+       CHECKLIST GATE TESTING             
+==========================================
+
+[Test 1] 0/10 Passed -> Is Unlocked? false
+[Test 2] 5/10 Passed -> Is Unlocked? false
+[Test 3] Corrupted JSON -> Is Unlocked? false
+[Test 4] 10/10 Passed -> Is Unlocked? true

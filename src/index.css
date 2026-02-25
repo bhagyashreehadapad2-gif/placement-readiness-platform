@@ -1,123 +1,108 @@
 :root {
-  /* Colors */
-  --bg: #F7F6F3;
-  --text-primary: #111111;
-  --accent: #8B0000;
-  --accent-hover: #A00000;
-  
-  --success-bg: #E1F0E5;
-  --success-text: #2D5A27;
-  --warning-bg: #FFF4E5;
-  --warning-text: #855D1D;
-  
-  --border-muted: #E5E4E1;
-  
-  /* Spacing */
-  --space-8: 8px;
-  --space-16: 16px;
-  --space-24: 24px;
-  --space-40: 40px;
-  --space-64: 64px;
+  /* Colors - Placement Readiness Platform Theme */
+  --primary: hsl(245, 58%, 51%);
+  --primary-hover: hsl(245, 58%, 45%);
+  --bg-light: #F8FAFC;
+  --text-dark: #0F172A;
+  --text-muted: #64748B;
+  --border-color: #E2E8F0;
+  --white: #FFFFFF;
+  --success: #22C55E;
+  --success-bg: #DCFCE7;
+  --success-text: #166534;
+  --warning-bg: #FEF9C3;
+  --warning-text: #854D0E;
 
-  /* Typography */
-  --font-serif: 'Playfair Display', serif;
-  --font-sans: 'Inter', sans-serif;
-  
-  /* Shared */
-  --border-radius: 4px;
-  --transition: 150ms ease-in-out;
-  --max-content-width: 720px;
+  /* Spacing */
+  --space-xs: 8px;
+  --space-sm: 16px;
+  --space-md: 24px;
+  --space-lg: 40px;
+  --space-xl: 64px;
+
+  /* Constraints */
+  --max-width: 1200px;
+  --sidebar-width: 260px;
+  --header-height: 64px;
 }
 
 * {
-  box-sizing: border-box;
   margin: 0;
   padding: 0;
+  box-sizing: border-box;
 }
 
 body {
-  background-color: var(--bg);
-  color: var(--text-primary);
-  font-family: var(--font-sans);
-  font-size: 16px;
-  line-height: 1.8;
-  -webkit-font-smoothing: antialiased;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-light);
+  color: var(--text-dark);
+  line-height: 1.6;
 }
 
-h1, h2, h3, h4, .serif {
-  font-family: var(--font-serif);
-  line-height: 1.2;
+/* Typography */
+h1,
+h2,
+h3,
+h4 {
+  color: var(--text-dark);
   font-weight: 700;
+  line-height: 1.2;
 }
 
-h1 { font-size: 40px; }
-h2 { font-size: 32px; }
-h3 { font-size: 24px; }
-
-p, .sans {
-  font-family: var(--font-sans);
-  max-width: var(--max-content-width);
+h1 {
+  font-size: 3rem;
 }
 
-button {
+h2 {
+  font-size: 2.25rem;
+}
+
+h3 {
+  font-size: 1.5rem;
+}
+
+/* Components */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-weight: 600;
   cursor: pointer;
-  font-family: var(--font-sans);
-  transition: var(--transition);
+  transition: all 0.2s ease;
+  text-decoration: none;
+  font-size: 1rem;
 }
 
-.primary-button {
-  background-color: var(--accent);
-  color: white;
+.btn-primary {
+  background-color: var(--primary);
+  color: var(--white);
   border: none;
-  padding: var(--space-8) var(--space-24);
-  font-weight: 500;
-  border-radius: var(--border-radius);
 }
 
-.primary-button:hover {
-  background-color: var(--accent-hover);
-}
-
-.secondary-button {
-  background-color: transparent;
-  color: var(--text-primary);
-  border: 1px solid var(--text-primary);
-  padding: var(--space-8) var(--space-24);
-  font-weight: 500;
-  border-radius: var(--border-radius);
-}
-
-.secondary-button:hover {
-  background-color: rgba(0, 0, 0, 0.05);
+.btn-primary:hover {
+  background-color: var(--primary-hover);
+  transform: translateY(-1px);
 }
 
 .card {
-  background: white;
-  border: 1px solid var(--border-muted);
-  padding: var(--space-24);
-  border-radius: var(--border-radius);
+  background: var(--white);
+  padding: var(--space-md);
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
 }
 
-.status-badge {
-  padding: 4px 12px;
-  border-radius: 20px;
-  font-size: 12px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+/* Layout Utilities */
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--space-md);
 }
 
-.status-shipped {
-  background-color: var(--success-bg);
-  color: var(--success-text);
-}
-
-.status-in-progress {
-  background-color: var(--warning-bg);
-  color: var(--warning-text);
-}
-
-.status-not-started {
-  background-color: #EEE;
-  color: #666;
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 var(--space-md);
 }
