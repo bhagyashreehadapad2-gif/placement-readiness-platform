@@ -1,0 +1,123 @@
+:root {
+  /* Colors */
+  --bg: #F7F6F3;
+  --text-primary: #111111;
+  --accent: #8B0000;
+  --accent-hover: #A00000;
+  
+  --success-bg: #E1F0E5;
+  --success-text: #2D5A27;
+  --warning-bg: #FFF4E5;
+  --warning-text: #855D1D;
+  
+  --border-muted: #E5E4E1;
+  
+  /* Spacing */
+  --space-8: 8px;
+  --space-16: 16px;
+  --space-24: 24px;
+  --space-40: 40px;
+  --space-64: 64px;
+
+  /* Typography */
+  --font-serif: 'Playfair Display', serif;
+  --font-sans: 'Inter', sans-serif;
+  
+  /* Shared */
+  --border-radius: 4px;
+  --transition: 150ms ease-in-out;
+  --max-content-width: 720px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, .serif {
+  font-family: var(--font-serif);
+  line-height: 1.2;
+  font-weight: 700;
+}
+
+h1 { font-size: 40px; }
+h2 { font-size: 32px; }
+h3 { font-size: 24px; }
+
+p, .sans {
+  font-family: var(--font-sans);
+  max-width: var(--max-content-width);
+}
+
+button {
+  cursor: pointer;
+  font-family: var(--font-sans);
+  transition: var(--transition);
+}
+
+.primary-button {
+  background-color: var(--accent);
+  color: white;
+  border: none;
+  padding: var(--space-8) var(--space-24);
+  font-weight: 500;
+  border-radius: var(--border-radius);
+}
+
+.primary-button:hover {
+  background-color: var(--accent-hover);
+}
+
+.secondary-button {
+  background-color: transparent;
+  color: var(--text-primary);
+  border: 1px solid var(--text-primary);
+  padding: var(--space-8) var(--space-24);
+  font-weight: 500;
+  border-radius: var(--border-radius);
+}
+
+.secondary-button:hover {
+  background-color: rgba(0, 0, 0, 0.05);
+}
+
+.card {
+  background: white;
+  border: 1px solid var(--border-muted);
+  padding: var(--space-24);
+  border-radius: var(--border-radius);
+}
+
+.status-badge {
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.status-shipped {
+  background-color: var(--success-bg);
+  color: var(--success-text);
+}
+
+.status-in-progress {
+  background-color: var(--warning-bg);
+  color: var(--warning-text);
+}
+
+.status-not-started {
+  background-color: #EEE;
+  color: #666;
+}
